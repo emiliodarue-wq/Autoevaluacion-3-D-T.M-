@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ 
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="Nirvana">
+  
+  <meta property="og:description" content="Autoevaluación Trimestral – Informática 3°D">
+
+<meta property="og:description" content="Autoevaluación Trimestral – Informática 3°D">
+
+  <title>Autoevaluación Trimestral – Informática 3°D</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f4f4; color: #1a1a1a; padding: 2rem; }
+
+    .container { max-width: 820px; margin: 0 auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.10); overflow: hidden; }
+
+    .header { padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid #e5e5e5; background: #fafafa; }
+    .school { font-size: 12px; color: #777; margin-bottom: 2px; }
+    .title { font-size: 20px; font-weight: 600; color: #111; }
+    .subtitle { font-size: 13px; color: #888; margin-top: 3px; }
+
+    .meta-row { display: flex; gap: 12px; flex-wrap: wrap; padding: 1rem 1.5rem 0; }
+    .meta-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 160px; }
+    .meta-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-input { border: 1px solid #ddd; border-radius: 6px; padding: 7px 10px; font-size: 13px; background: #fff; color: #111; outline: none; width: 100%; }
+    .meta-input:focus { border-color: #888; }
+
+    .section { margin: 1.25rem 1.5rem 0; }
+    .section-title { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; display: flex; align-items: center; gap: 7px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+    thead th { background: #f5f5f5; color: #777; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px; text-align: left; border-bottom: 1px solid #e5e5e5; }
+    thead th:nth-child(2), thead th:nth-child(3), thead th:nth-child(4) { text-align: center; }
+    tbody tr { border-bottom: 1px solid #f0f0f0; }
+    tbody tr:hover { background: #fafafa; }
+    tbody td { padding: 8px 10px; vertical-align: middle; }
+    .pond { font-size: 12px; color: #999; text-align: center; }
+    .score-cell { text-align: center; }
+    .score-input { width: 64px; border: 1px solid #ddd; border-radius: 6px; padding: 5px 6px; text-align: center; font-size: 13px; background: #fff; color: #111; outline: none; }
+    .score-input:focus { border-color: #555; }
+    .result-cell { text-align: center; font-weight: 600; font-size: 13px; color: #333; }
+    tfoot td { padding: 8px 10px; border-top: 2px solid #e0e0e0; font-weight: 600; font-size: 13px; background: #fafafa; }
+
+    .divider { height: 1px; background: #ececec; margin: 0.75rem 1.5rem; }
+
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 1.25rem 1.5rem 1.5rem; }
+    .metric { background: #f5f5f5; border-radius: 8px; padding: 14px 16px; }
+    .metric-label { font-size: 11px; color: #888; margin-bottom: 4px; }
+    .metric-value { font-size: 24px; font-weight: 600; color: #111; }
+    .metric-value.good { color: #1D9E75; }
+    .metric-value.mid  { color: #BA7517; }
+    .metric-value.low  { color: #E24B4A; }
+    .metric-sub { font-size: 11px; color: #aaa; margin-top: 3px; }
+
+    .btn-row { display: flex; gap: 8px; padding: 0 1.5rem 1.5rem; flex-wrap: wrap; }
+    button { border: 1px solid #ddd; border-radius: 6px; padding: 8px 16px; font-size: 13px; background: #fff; color: #333; cursor: pointer; }
+    button:hover { background: #f5f5f5; }
+    button:active { transform: scale(0.98); }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; }
+      .btn-row { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <div class="school">Escuela Secundaria Técnica #62 &nbsp;·&nbsp; 3°D &nbsp;·&nbsp; Informática</div>
+      <div class="title">Tabla de Autoevaluación Trimestral</div>
+      <div class="subtitle">Ingresa tu puntaje del 0 al 10 en cada criterio <strong>(puedes usar decimales)</strong></div>
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-field">
+        <div class="meta-label">Nombre del alumno</div>
+        <input class="meta-input" type="text" placeholder="Nombre completo" id="nombre">
+      </div>
+      <div class="meta-field">
+        <div class="meta-label">Trimestre</div>
+        <select class="meta-input" id="periodo">
+          <option value="">Seleccionar...</option>
+          <option>1er Trimestre</option>
+          <option>2do Trimestre</option>
+          <option>3er Trimestre</option>
+        </select>
+      </div>
+      <div class="meta-field">
+        <div class="meta-label">Fecha</div>
+        <input class="meta-input" type="date" id="fecha">
+      </div>
+    </div>
+
+    
+    <div class="section" style="margin-top:1.25rem;">
+      <div class="section-title">
+        <span class="dot" style="background:#1D9E75;"></span>
+        Asistencia &nbsp;<span style="font-weight:400; color:#aaa;">— 20%</span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:55%;">Criterio</th>
+          <th style="width:15%;">Ponderación</th>
+          <th style="width:15%;">Puntaje (0–10)</th>
+          <th style="width:15%;">Resultado</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>Asistencia a clases durante el trimestre</td>
+            <td class="pond">20%</td>
+            <td class="score-cell"><input class="score-input" type="number" min="0" max="10" step="0.5" placeholder="—" data-pond="0.20" oninput="calcular()"></td>
+            <td class="result-cell" id="r1">—</td>
+          </tr>
+        </tbody>
+        <tfoot><tr>
+          <td colspan="3" style="text-align:right; font-size:12px; color:#aaa;">Subtotal asistencia</td>
+          <td class="result-cell" id="sub1">—</td>
+        </tr></tfoot>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    
+    <div class="section">
+      <div class="section-title">
+        <span class="dot" style="background:#378ADD;"></span>
+        Participación, libreta y tareas &nbsp;<span style="font-weight:400; color:#aaa;">— 30%</span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:55%;">Criterio</th>
+          <th style="width:15%;">Ponderación</th>
+          <th style="width:15%;">Puntaje (0–10)</th>
+          <th style="width:15%;">Resultado</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>Participación activa en clase</td>
+            <td class="pond">15%</td>
+            <td class="score-cell"><input class="score-input" type="number" min="0" max="10" step="0.5" placeholder="—" data-pond="0.15" oninput="calcular()"></td>
+            <td class="result-cell" id="r2">—</td>
+          </tr>
+          <tr>
+            <td>Libreta completa y organizada</td>
+            <td class="pond">15%</td>
+            <td class="score-cell"><input class="score-input" type="number" min="0" max="10" step="0.5" placeholder="—" data-pond="0.15" oninput="calcular()"></td>
+            <td class="result-cell" id="r3">—</td>
+          </tr>
+        </tbody>
+        <tfoot><tr>
+          <td colspan="3" style="text-align:right; font-size:12px; color:#aaa;">Subtotal participación, libreta y tareas</td>
+          <td class="result-cell" id="sub2">—</td>
+        </tr></tfoot>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    
+    <div class="section">
+      <div class="section-title">
+        <span class="dot" style="background:#D4537E;"></span>
+        Proyecto y examen &nbsp;<span style="font-weight:400; color:#aaa;">— 30%</span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:55%;">Criterio</th>
+          <th style="width:15%;">Ponderación</th>
+          <th style="width:15%;">Puntaje (0–10)</th>
+          <th style="width:15%;">Resultado</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>Proyecto trimestral</td>
+            <td class="pond">15%</td>
+            <td class="score-cell"><input class="score-input" type="number" min="0" max="10" step="0.5" placeholder="—" data-pond="0.15" oninput="calcular()"></td>
+            <td class="result-cell" id="r4">—</td>
+          </tr>
+          <tr>
+            <td>Examen trimestral</td>
+            <td class="pond">15%</td>
+            <td class="score-cell"><input class="score-input" type="number" min="0" max="10" step="0.5" placeholder="—" data-pond="0.15" oninput="calcular()"></td>
+            <td class="result-cell" id="r5">—</td>
+          </tr>
+        </tbody>
+        <tfoot><tr>
+          <td colspan="3" style="text-align:right; font-size:12px; color:#aaa;">Subtotal proyecto y examen</td> 
+          <td class="result-cell" id="sub3">—</td>
+        </tr></tfoot>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    
+    <div class="section">
+      <div class="section-title">
+        <span class="dot" style="background:#BA7517;"></span>
+        Comportamiento &nbsp;<span style="font-weight:400; color:#aaa;">— 20%</span>
+      </div>
+      <table>
+        <thead><tr>
+          <th style="width:55%;">Criterio</th>
+          <th style="width:15%;">Ponderación</th>
+          <th style="width:15%;">Puntaje (0–10)</th>
+          <th style="width:15%;">Resultado</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td>Conducta y disciplina en clase</td>
+            <td class="pond">20%</td>
+            <td class="score-cell"><input class="score-input" type="number" min="0" max="10" step="0.5" placeholder="—" data-pond="0.20" oninput="calcular()"></td>
+            <td class="result-cell" id="r6">—</td>
+          </tr>
+        </tbody>
+        <tfoot><tr>
+          <td colspan="3" style="text-align:right; font-size:12px; color:#aaa;">Subtotal comportamiento</td>
+          <td class="result-cell" id="sub4">—</td>
+        </tr></tfoot>
+      </table>
+    </div>
+
+    
+    <div class="summary">
+      <div class="metric">
+        <div class="metric-label">Calificación final</div>
+        <div class="metric-value" id="cal-final">—</div>
+        <div class="metric-sub">sobre 10 puntos</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Criterios llenados</div>
+        <div class="metric-value" id="cal-count">0 / 6</div>
+        <div class="metric-sub">campos completados</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Nivel de desempeño</div>
+        <div class="metric-value" id="cal-nivel" style="font-size:15px; padding-top:5px;">—</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button onclick="limpiar()">&#8635; Limpiar tabla</button>
+      <button onclick="window.print()">&#128438; Imprimir</button>
+      <button onclick="exportarTexto()">&#128203; Copiar resumen</button>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('fecha').value = new Date().toISOString().split('T')[0];
+
+    const filas = [
+      { resultId: 'r1', subId: 'sub1' },
+      { resultId: 'r2', subId: 'sub2' },
+      { resultId: 'r3', subId: 'sub2' },
+      { resultId: 'r4', subId: 'sub3' },
+      { resultId: 'r5', subId: 'sub3' },
+      { resultId: 'r6', subId: 'sub4' },
+    ];
+
+    function calcular() {
+      const inputs = document.querySelectorAll('.score-input');
+      let total = 0, filled = 0;
+      const subs = { sub1: 0, sub2: 0, sub3: 0, sub4: 0 };
+
+      inputs.forEach((inp, i) => {
+        const val = parseFloat(inp.value);
+        const pond = parseFloat(inp.dataset.pond);
+        const rid = filas[i].resultId;
+        const sid = filas[i].subId;
+        if (!isNaN(val) && val >= 0 && val <= 10) {
+          const r = val * pond;
+          document.getElementById(rid).textContent = r.toFixed(2);
+          subs[sid] += r;
+          total += r;
+          filled++;
+        } else {
+          document.getElementById(rid).textContent = '—';
+        }
+      });
+
+      ['sub1', 'sub2', 'sub3', 'sub4'].forEach(sid => {
+        document.getElementById(sid).textContent = subs[sid] > 0 ? subs[sid].toFixed(2) : '—';
+      });
+
+      document.getElementById('cal-count').textContent = filled + ' / 6';
+
+      const finalEl = document.getElementById('cal-final');
+      const nivelEl = document.getElementById('cal-nivel');
+
+      if (filled === 0) {
+        finalEl.textContent = '—'; finalEl.className = 'metric-value';
+        nivelEl.textContent = '—'; nivelEl.className = 'metric-value';
+        return;
+      }
+
+      finalEl.textContent = total.toFixed(1);
+
+      let nivel, cls;
+      if (total >= 9)      { nivel = 'Excelente';    cls = 'good'; }
+      else if (total >= 8) { nivel = 'Muy bien';     cls = 'good'; }
+      else if (total >= 7) { nivel = 'Bien';         cls = 'mid';  }
+      else if (total >= 6) { nivel = 'Suficiente';   cls = 'mid';  }
+      else                 { nivel = 'Insuficiente'; cls = 'low';  }
+
+      finalEl.className = 'metric-value ' + cls;
+      nivelEl.textContent = nivel;
+      nivelEl.className = 'metric-value ' + cls;
+    }
+
+    function limpiar() {
+      document.querySelectorAll('.score-input').forEach(i => i.value = '');
+      document.querySelectorAll('.result-cell').forEach(c => c.textContent = '—');
+      ['cal-final', 'cal-nivel'].forEach(id => {
+        document.getElementById(id).textContent = '—';
+        document.getElementById(id).className = 'metric-value';
+      });
+      document.getElementById('cal-count').textContent = '0 / 6';
+    }
+
+    function exportarTexto() {
+      const nombre = document.getElementById('nombre').value || 'Sin nombre';
+      const periodo = document.getElementById('periodo').value || '—';
+      const cal = document.getElementById('cal-final').textContent;
+      const nivel = document.getElementById('cal-nivel').textContent;
+      const texto =
+        'Autoevaluación Trimestral – Informática 3°D\n' +
+        'Escuela Secundaria Técnica #62\n' +
+        'Alumno: ' + nombre + '\n' +
+        'Período: ' + periodo + '\n' +
+        'Calificación final: ' + cal + ' / 10\n' +
+        'Nivel: ' + nivel;
+      navigator.clipboard.writeText(texto).catch(() => {});
+      const btn = event.target.closest('button');
+      const original = btn.innerHTML;
+      btn.textContent = '✓ Copiado';
+      setTimeout(() => { btn.innerHTML = original; }, 1800);
+    }
+  </script>
+<class="Text" lang="es">
+<h6>Emilio Balam Acevedo Rueda 3°D T.M Ciclo 2025-2026 © 2026 Todos los derechos reservados.</h6> 
+
+<style>
+  h6 {
+    text-align: center;
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 20px;
+  }
+</style>
+</body>
+</html>
